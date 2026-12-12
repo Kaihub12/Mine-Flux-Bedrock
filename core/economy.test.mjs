@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import {start,collect,finish,sell,cost} from "./economy.mjs";
+let p=start({balance:0},"r1",0,10000,3,[2,2,3,1,1]);
+p=collect(p,{"minecraft:coal":2,"minecraft:diamond":9},1);
+assert.deepEqual(p.round.resources,{"minecraft:coal":2,"minecraft:diamond":1});
+assert.equal(collect(p,{"minecraft:coal":1},10000),p);
+p=finish(p,10000);assert.equal(p.round.payout,768);
+assert.equal(start(p,"r2",10001,1000,3),p);
+assert.equal(sell(p,"wrong"),p);
+p=sell(p,"r1");assert.equal(p.balance,768);assert.equal(sell(p,"r1"),p);
+assert.equal(cost(100,2),273);assert.equal(cost(0,10000),0);
+console.log("Testes de economia e recibo OK");
